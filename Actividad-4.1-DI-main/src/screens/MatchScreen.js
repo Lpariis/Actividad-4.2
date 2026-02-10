@@ -1,6 +1,6 @@
 import React from 'react';
 import { SafeAreaView, View, Text, TouchableOpacity, ScrollView, StatusBar } from 'react-native';
-import { styles } from '../styles/styles';
+import { styles } from '../styles/styles.js';
 
 export default function MatchScreen({ homeTeam, awayTeam, homeScore, awayScore, addHomePoints, addAwayPoints, endGame }) {
   const renderPlayer = (player, isHome) => (
@@ -37,18 +37,22 @@ export default function MatchScreen({ homeTeam, awayTeam, homeScore, awayScore, 
             <View style={styles.matchScoreRow}>
               <View style={styles.matchTeamInfo}>
                 <Text style={styles.matchTeamLogo}>{homeTeam.logo}</Text>
-                <Text style={styles.matchTeamName}>{homeTeam.name}</Text>
+                <Text style={styles.matchTeamName} numberOfLines={2}>{homeTeam.name}</Text>
               </View>
+              
               <View style={styles.matchScoreBox}>
                 <Text style={styles.matchScore}>{homeScore}</Text>
               </View>
+              
               <Text style={styles.matchVsText}>VS</Text>
+              
               <View style={styles.matchScoreBox}>
                 <Text style={styles.matchScore}>{awayScore}</Text>
               </View>
+              
               <View style={styles.matchTeamInfo}>
                 <Text style={styles.matchTeamLogo}>{awayTeam.logo}</Text>
-                <Text style={styles.matchTeamName}>{awayTeam.name}</Text>
+                <Text style={styles.matchTeamName} numberOfLines={2}>{awayTeam.name}</Text>
               </View>
             </View>
           </View>
